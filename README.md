@@ -1,1 +1,29 @@
 # rajguptacode.github.io
+
+Personal portfolio of **Raj Gupta** — self-taught cloud engineer in Bhilai, India.
+
+Static site, no build step. Open `index.html` or serve the folder:
+
+```bash
+python3 -m http.server 4173
+```
+
+## Stack
+
+- Hand-written HTML, CSS and vanilla JS
+- Self-hosted fonts (Sora, Inter, JetBrains Mono, Instrument Serif)
+- No trackers, no third-party requests
+
+## Structure
+
+```
+index.html            # all content
+assets/css/style.css  # design system + layout
+assets/css/fonts.css  # @font-face declarations
+assets/js/main.js     # clock, menu, nav state, reveals, copy email
+assets/fonts/         # woff2 files
+assets/og.png         # 1200x630 social preview
+assets/favicon.svg    # RG monogram
+```
+
+Deployed with GitHub Pages from `main`.

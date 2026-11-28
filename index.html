@@ -1,645 +1,672 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Raj Gupta — Aspiring Cloud Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#12111a;--bg2:#1a1826;
-  --accent:#5b4ef8;--accent2:#7c6fff;
-  --text:#ffffff;--muted:#9896ab;
-  --border:rgba(255,255,255,0.08);
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;overflow-x:hidden;}
-#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.55;}
-#cursor-glow{position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(91,78,248,0.06) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left 0.5s ease,top 0.5s ease;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Gupta — Cloud Engineer & Builder</title>
+  <meta name="description" content="Raj Gupta is a self-taught cloud engineer in Bhilai, India. He builds local-first web apps and infrastructure tools with Linux, Python, networking and AWS." />
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="author" content="Raj Gupta" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c09" />
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 6%;background:rgba(18,17,26,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);animation:fadeDown 0.7s ease forwards;}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
-.logo{font-family:'Orbitron',monospace;font-size:1.15rem;font-weight:700;display:flex;align-items:center;gap:8px;}
-.logo-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:dotpulse 2s infinite;}
-@keyframes dotpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.5);}}
-.nav-links{display:flex;gap:2rem;}
-.nav-links a{color:var(--muted);font-size:0.87rem;font-weight:600;text-decoration:none;transition:color 0.2s;letter-spacing:0.02em;}
-.nav-links a:hover,.nav-links a.active{color:#fff;}
-.nav-btn{background:var(--accent);color:#fff;font-family:'Manrope',sans-serif;font-size:0.84rem;font-weight:700;padding:0.52rem 1.35rem;border-radius:7px;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.03em;}
-.nav-btn:hover{background:var(--accent2);transform:translateY(-1px);}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Raj Gupta — Cloud Engineer & Builder" />
+  <meta property="og:description" content="Self-taught cloud engineer building private, useful tools with Linux, Python and AWS." />
+  <meta property="og:url" content="https://rajguptacode.github.io/" />
+  <meta property="og:site_name" content="Raj Gupta" />
+  <meta property="og:image" content="https://rajguptacode.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Raj Gupta — self-taught cloud engineer. Dark editorial card with lime accents." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Raj Gupta — Cloud Engineer & Builder" />
+  <meta name="twitter:description" content="Self-taught cloud engineer building private, useful tools with Linux, Python and AWS." />
+  <meta name="twitter:image" content="https://rajguptacode.github.io/assets/og.png" />
+  <meta name="twitter:image:alt" content="Raj Gupta — self-taught cloud engineer. Dark editorial card with lime accents." />
 
-/* HERO */
-#hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:5.5rem 6% 4rem;overflow:hidden;}
-.hero-inner{max-width:1180px;width:100%;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Raj Gupta",
+      "url": "https://rajguptacode.github.io/",
+      "jobTitle": "Cloud Engineer",
+      "description": "Self-taught cloud engineer building local-first web apps and infrastructure tools with Linux, Python and AWS.",
+      "email": "mailto:rajgupta.code@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bhilai",
+        "addressRegion": "Chhattisgarh",
+        "addressCountry": "IN"
+      },
+      "sameAs": ["https://github.com/rajguptacode"],
+      "knowsAbout": ["Linux", "Python", "Computer networking", "AWS", "Docker", "Git"]
+    }
+  </script>
 
-/* LEFT */
-.hero-left{opacity:0;animation:fromLeft 0.9s 0.4s ease forwards;}
-@keyframes fromLeft{from{opacity:0;transform:translateX(-36px);}to{opacity:1;transform:translateX(0);}}
-.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(91,78,248,0.13);border:1px solid rgba(91,78,248,0.3);color:#a78bfa;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.38rem 1rem;border-radius:999px;margin-bottom:1.4rem;}
-.tag-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:dotpulse 1.5s infinite;}
-h1{font-family:'Manrope',sans-serif;font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;line-height:1.12;letter-spacing:-0.025em;margin-bottom:1.2rem;}
-h1 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.22);}
-h1 .grad{background:linear-gradient(270deg,#7c6fff,#a78bfa,#06b6d4,#5b4ef8,#67e8f9,#a78bfa,#7c6fff);background-size:400% 400%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradMove 4s ease infinite;}
-@keyframes gradMove{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-.desc{font-size:0.96rem;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:2.2rem;}
-.desc strong{color:#fff;}
-.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:2.5rem;}
-.btn-main{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;font-family:'Manrope',sans-serif;font-size:0.9rem;font-weight:700;padding:0.78rem 1.75rem;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(91,78,248,0.38);transition:all 0.25s;}
-.btn-main:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(91,78,248,0.55);}
-.btn-ghost{display:inline-flex;align-items:center;gap:7px;color:#fff;font-family:'Manrope',sans-serif;font-size:0.9rem;font-weight:600;padding:0.78rem 1.55rem;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.03);text-decoration:none;transition:all 0.25s;}
-.btn-ghost:hover{border-color:rgba(91,78,248,0.5);background:rgba(91,78,248,0.08);}
-.stats{display:flex;gap:2.2rem;padding-top:1.5rem;border-top:1px solid var(--border);}
-.sv{font-family:'Orbitron',monospace;font-size:1.45rem;font-weight:700;}
-.sl{font-size:0.73rem;color:var(--muted);margin-top:2px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
-
-/* RIGHT — character */
-.hero-right{display:flex;justify-content:center;align-items:center;opacity:0;animation:fromRight 0.9s 0.6s ease forwards;}
-@keyframes fromRight{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:translateX(0);}}
-.frame{position:relative;width:320px;height:400px;}
-
-.card1{position:absolute;width:270px;height:330px;background:linear-gradient(140deg,#5b4ef8,#8b5cf6);border-radius:22px;top:35px;left:28px;transform:rotate(7deg);box-shadow:0 18px 55px rgba(91,78,248,0.45);z-index:1;}
-.card2{position:absolute;width:270px;height:330px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:22px;top:14px;left:16px;transform:rotate(2.5deg);z-index:2;}
-
-#pcv{position:absolute;top:0;left:0;width:100%;height:100%;z-index:3;pointer-events:none;}
-
-.char{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:410px;width:auto;z-index:4;filter:drop-shadow(0 8px 36px rgba(91,78,248,0.35));animation:float 4s ease-in-out infinite;}
-@keyframes float{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-14px);}}
-
-/* badges */
-.badge{position:absolute;z-index:5;background:rgba(18,17,26,0.92);backdrop-filter:blur(10px);border:1px solid rgba(91,78,248,0.4);border-radius:999px;padding:0.38rem 0.9rem;font-size:0.76rem;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.3);}
-.bd{width:7px;height:7px;border-radius:50%;background:var(--accent2);}
-.b1{top:8%;left:-14%;animation:bf1 3.5s ease-in-out infinite;}
-.b2{top:52%;left:-17%;border-color:rgba(6,182,212,0.4);animation:bf2 4s ease-in-out infinite;}
-.b2 .bd{background:#06b6d4;}
-.b3{top:16%;right:-14%;border-color:rgba(167,139,250,0.4);animation:bf3 3.2s ease-in-out infinite;}
-.b3 .bd{background:#a78bfa;}
-@keyframes bf1{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
-@keyframes bf2{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
-@keyframes bf3{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
-
-/* geo shapes */
-.geo{position:absolute;pointer-events:none;}
-.g-wave{top:6%;left:36%;animation:gf 3s ease-in-out infinite;}
-.g-wave svg path{stroke:rgba(255,255,255,0.3);fill:none;stroke-width:2;}
-.g-circle{top:3%;right:0%;animation:gf 4s 0.5s ease-in-out infinite;}
-.g-circle svg circle{stroke:rgba(255,255,255,0.2);fill:none;stroke-width:1.5;}
-.g-tri{bottom:24%;left:-6%;animation:gf 3.5s 1s ease-in-out infinite;}
-.g-tri svg polygon{stroke:rgba(255,255,255,0.28);fill:none;stroke-width:2;}
-.g-plus{bottom:16%;right:-4%;animation:gf 2.8s 0.3s ease-in-out infinite;}
-.g-plus svg line{stroke:rgba(255,255,255,0.38);stroke-width:2;stroke-linecap:round;}
-.g-dots{top:38%;left:-9%;animation:gf 5s 1.5s ease-in-out infinite;}
-@keyframes gf{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-10px) rotate(6deg);}}
-
-/* scroll hint */
-.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fuA 0.6s 2.2s ease forwards;z-index:2;}
-.scroll-hint span{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
-.sm{width:22px;height:34px;border:2px solid rgba(255,255,255,0.18);border-radius:12px;display:flex;justify-content:center;padding-top:5px;}
-.smi{width:3px;height:7px;background:var(--muted);border-radius:2px;animation:sd 2s ease-in-out infinite;}
-@keyframes sd{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(10px);}}
-@keyframes fuA{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
-
-/* typewriter */
-#tw{color:var(--accent2);}
-.twc{display:inline-block;width:3px;height:1em;background:var(--accent2);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-
-/* placeholders */
-.ph{min-height:80vh;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--border);position:relative;z-index:1;}
-.ph p{font-family:'Orbitron',monospace;font-size:1rem;color:rgba(255,255,255,0.1);letter-spacing:0.2em;text-transform:uppercase;}
-
-/* responsive */
-@media(max-width:768px){
-  .hero-inner{grid-template-columns:1fr;text-align:center;}
-  .hero-right{order:-1;}
-  .frame{width:260px;height:320px;}
-  .char{height:320px;}
-  .card1,.card2{width:210px;height:260px;}
-  .desc,.actions,.stats{justify-content:center;}
-  .desc{margin:0 auto 2rem;}
-  .nav-links{display:none;}
-  .b1{left:-4%;}.b2{left:-8%;}.b3{right:-4%;}
-}
-</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<canvas id="bg-canvas"></canvas>
-<div id="cursor-glow"></div>
+  <!-- icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+    </symbol>
+  </svg>
 
-<nav id="navbar">
-  <div class="logo"><div class="logo-dot"></div>Raj<span style="color:var(--accent2)">.</span></div>
-  <div class="nav-links">
-    <a href="#hero" class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <a href="#contact" class="nav-btn">Contact Us ↗</a>
-</nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="page-grid" aria-hidden="true"></div>
 
-<section id="hero">
-  <div class="hero-inner">
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Raj Gupta — home">
+        <span class="brand-mark">RG</span>
+        <span class="brand-text">Raj Gupta<small>Cloud &amp; infrastructure</small></span>
+      </a>
 
-    <div class="hero-left">
-      <div class="tag"><span class="tag-dot"></span>Available for Internship</div>
-      <h1>
-        Build Your<br/>
-        <span class="outline">Awesome</span><br/>
-        <span class="grad">Cloud Future</span>
-      </h1>
-      <p class="desc">
-        Hi, I'm <strong>Raj Gupta</strong> — a self-taught
-        <span id="tw"></span><span class="twc"></span>
-        from Bhilai, CG. Passionate about Cloud Computing, Linux &amp; Networking.
-        Building the future, one skill at a time.
-      </p>
-      <div class="actions">
-        <a href="#contact" class="btn-main">Hire Me <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        <a href="#projects" class="btn-ghost">View Work</a>
-      </div>
-      <div class="stats">
-        <div><div class="sv">3+</div><div class="sl">Tech Skills</div></div>
-        <div><div class="sv">100%</div><div class="sl">Dedication</div></div>
-        <div><div class="sv">∞</div><div class="sl">Learning</div></div>
-      </div>
-    </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#work"><span>02</span>Work</a>
+        <a class="nav-link" href="#about"><span>03</span>About</a>
+        <a class="nav-link" href="#stack"><span>04</span>Stack</a>
+        <a class="nav-link" href="#contact"><span>05</span>Contact</a>
+      </nav>
 
-    <div class="hero-right">
-      <div class="frame">
-        <div class="card1"></div>
-        <div class="card2"></div>
-        <canvas id="pcv"></canvas>
-        <img src="img.png" alt="Raj Gupta" class="char" id="char-img"/>
-
-        <div class="badge b1"><span class="bd"></span>Python</div>
-        <div class="badge b2"><span class="bd"></span>Linux</div>
-        <div class="badge b3"><span class="bd"></span>Cloud</div>
-
-        <div class="geo g-wave"><svg width="58" height="20" viewBox="0 0 58 20"><path d="M0 10 Q10 0 20 10 Q30 20 40 10 Q50 0 58 10"/></svg></div>
-        <div class="geo g-circle"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/><circle cx="21" cy="21" r="9" stroke-dasharray="4 3"/></svg></div>
-        <div class="geo g-tri"><svg width="34" height="34" viewBox="0 0 34 34"><polygon points="17,2 32,29 2,29"/></svg></div>
-        <div class="geo g-plus"><svg width="22" height="22" viewBox="0 0 22 22"><line x1="11" y1="1" x2="11" y2="21"/><line x1="1" y1="11" x2="21" y2="11"/></svg></div>
-        <div class="geo g-dots"><svg width="38" height="38" viewBox="0 0 38 38">
-          <circle cx="7" cy="7" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="19" cy="7" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="31" cy="7" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="7" cy="19" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="19" cy="19" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="31" cy="19" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="7" cy="31" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="19" cy="31" r="2" fill="rgba(255,255,255,0.18)"/>
-          <circle cx="31" cy="31" r="2" fill="rgba(255,255,255,0.18)"/>
-        </svg></div>
+      <div class="nav-right">
+        <span class="status-pill"><i></i>Open to work</span>
+        <a class="btn btn-sm" href="#contact">Let's talk</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close"><use href="#i-close"/></svg>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="scroll-hint">
-    <div class="sm"><div class="smi"></div></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- ABOUT SECTION -->
-<section id="about" style="position:relative;z-index:1;padding:6rem 6%;border-top:1px solid rgba(255,255,255,0.08);">
-<style>
-.about-inner{max-width:1180px;margin:0 auto;}
-.sec-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(91,78,248,0.13);border:1px solid rgba(91,78,248,0.3);color:#a78bfa;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.38rem 1rem;border-radius:999px;margin-bottom:1rem;}
-.sec-tag-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:dotpulse 1.5s infinite;}
-.sec-title{font-family:'Manrope',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.5rem;line-height:1.15;}
-.sec-title .grad2{background:linear-gradient(270deg,#7c6fff,#a78bfa,#06b6d4,#5b4ef8,#67e8f9,#a78bfa,#7c6fff);background-size:400% 400%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradMove 4s ease infinite;}
-.sec-sub{color:#9896ab;font-size:0.95rem;margin-bottom:3rem;max-width:500px;line-height:1.7;}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem;}
-
-/* Left: bio card */
-.about-bio-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2rem;position:relative;overflow:hidden;}
-.about-bio-card::before{content:'';position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;background:rgba(91,78,248,0.12);filter:blur(40px);pointer-events:none;}
-.about-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5b4ef8,#06b6d4);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:1.25rem;box-shadow:0 0 20px rgba(91,78,248,0.4);}
-.about-name{font-size:1.2rem;font-weight:800;margin-bottom:0.2rem;}
-.about-loc{font-size:0.82rem;color:#9896ab;margin-bottom:1.2rem;display:flex;align-items:center;gap:5px;}
-.about-bio-text{font-size:0.9rem;color:#b0aec0;line-height:1.85;}
-.about-bio-text strong{color:#fff;}
-.about-status{display:inline-flex;align-items:center;gap:6px;margin-top:1.2rem;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);border-radius:999px;padding:0.35rem 0.9rem;font-size:0.76rem;font-weight:700;color:#06b6d4;}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#06b6d4;animation:dotpulse 1.5s infinite;}
-
-/* Right: goals card */
-.about-goals-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2rem;position:relative;overflow:hidden;}
-.about-goals-card::before{content:'';position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;border-radius:50%;background:rgba(6,182,212,0.1);filter:blur(40px);pointer-events:none;}
-.goal-title{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:1.2rem;}
-.goal-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.06);}
-.goal-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-.goal-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
-.gi-cloud{background:rgba(91,78,248,0.18);}
-.gi-money{background:rgba(6,182,212,0.18);}
-.gi-cert{background:rgba(167,139,250,0.18);}
-.goal-text{font-size:0.88rem;color:#b0aec0;line-height:1.6;}
-.goal-text strong{color:#fff;display:block;margin-bottom:2px;}
-
-/* Bottom row */
-.about-bottom{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
-
-/* Fun facts */
-.facts-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.75rem;}
-.facts-title{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:1.2rem;}
-.fact-row{display:flex;align-items:center;gap:10px;padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.87rem;color:#b0aec0;}
-.fact-row:last-child{border-bottom:none;}
-.fact-icon{font-size:15px;width:28px;text-align:center;flex-shrink:0;}
-.fact-row span{color:#fff;font-weight:600;}
-
-/* Hobbies */
-.hobbies-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.75rem;}
-.hobbies-title{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:1.2rem;}
-.hobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
-.hobby-item{background:rgba(91,78,248,0.1);border:1px solid rgba(91,78,248,0.2);border-radius:10px;padding:0.75rem;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:0.8rem;color:#b0aec0;font-weight:600;text-align:center;transition:all 0.25s;cursor:default;}
-.hobby-item:hover{background:rgba(91,78,248,0.2);border-color:rgba(91,78,248,0.45);transform:translateY(-2px);}
-.hobby-emoji{font-size:22px;}
-
-/* scroll reveal */
-.reveal-ab{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.reveal-ab.vis{opacity:1;transform:translateY(0);}
-
-@media(max-width:768px){
-  .about-grid,.about-bottom{grid-template-columns:1fr;}
-  .hobby-grid{grid-template-columns:repeat(2,1fr);}
-}
-</style>
-
-<div class="about-inner">
-  <div class="reveal-ab">
-    <div class="sec-tag"><span class="sec-tag-dot"></span>About Me</div>
-    <h2 class="sec-title">Who is <span class="grad2">Raj Gupta?</span></h2>
-    <p class="sec-sub">A curious mind from Bhilai, chasing the clouds — literally. Here's my story.</p>
-  </div>
-
-  <div class="about-grid">
-    <!-- Bio Card -->
-    <div class="about-bio-card reveal-ab" style="transition-delay:0.1s;">
-      <div class="about-avatar">RG</div>
-      <div class="about-name">Raj Gupta</div>
-      <div class="about-loc">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        Bhilai, Chhattisgarh, India
-      </div>
-      <p class="about-bio-text">
-        I'm a <strong>self-taught tech enthusiast</strong> who discovered his passion for Cloud Computing through a YouTube video — and never looked back. For over a year, I've been on a mission to master the skills that matter most in the tech world.
-        <br/><br/>
-        From setting up <strong>Linux environments</strong> to writing <strong>Python scripts</strong> and understanding <strong>networking fundamentals</strong> — I'm building my foundation brick by brick, with the goal of becoming a <strong>Cloud Architect</strong>.
-      </p>
-      <div class="about-status"><span class="status-dot"></span>Open to Internships & Opportunities</div>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#work"><span>02</span>Work</a>
+      <a href="#about"><span>03</span>About</a>
+      <a href="#stack"><span>04</span>Stack</a>
+      <a href="#contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:rajgupta.code@gmail.com">rajgupta.code@gmail.com</a>
+      <a href="https://github.com/rajguptacode" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
     </div>
+  </div>
 
-    <!-- Goals Card -->
-    <div class="about-goals-card reveal-ab" style="transition-delay:0.2s;">
-      <div class="goal-title">My Goals & Roadmap</div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span></div>
 
-      <div class="goal-item">
-        <div class="goal-icon gi-cloud"><i class="devicon-amazonwebservices-plain colored"></i></div>
-        <div class="goal-text">
-          <strong>Become a Cloud Architect</strong>
-          Highest-paying role in tech — designing scalable cloud infrastructure on AWS, Azure & GCP.
+      <div class="wrap">
+        <div class="hero-top reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Raj Gupta — cloud &amp; infrastructure</p>
+          <p class="hero-loc mono">Bhilai, IN · 21.19°N 81.35°E</p>
         </div>
-      </div>
-      <div class="goal-item">
-        <div class="goal-icon gi-cert"><i class="devicon-googlecloud-plain colored"></i></div>
-        <div class="goal-text">
-          <strong>Earn Industry Certifications</strong>
-          AWS Cloud Practitioner → Solutions Architect → DevOps Professional. Building credibility step by step.
-        </div>
-      </div>
-      <div class="goal-item">
-        <div class="goal-icon gi-money"><i class="devicon-azure-plain colored"></i></div>
-        <div class="goal-text">
-          <strong>Land a High-Package Tech Job</strong>
-          Cloud Architects earn ₹40–80 LPA in India and $150K+ globally. That's the target.
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="about-bottom">
-    <!-- Fun Facts -->
-    <div class="facts-card reveal-ab" style="transition-delay:0.3s;">
-      <div class="facts-title">Fun Facts About Me</div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-linux-plain colored"></i></span><div><span>Linux</span> is my daily driver — terminal is home.</div></div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-python-plain colored"></i></span><div>Writing <span>Python scripts</span> to automate boring tasks.</div></div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-networkx-plain colored"></i></span><div>Understanding <span>Networking</span> — TCP/IP, DNS, Subnets.</div></div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-amazonwebservices-plain colored"></i></span><div>Currently exploring <span>AWS</span> core services.</div></div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-youtube-plain colored"></i></span><div>Watching <span>tech videos daily</span> — learning never stops.</div></div>
-      <div class="fact-row"><span class="fact-icon"><i class="devicon-google-plain colored"></i></span><div>A <span>YouTube cloud video</span> changed my life trajectory.</div></div>
-    </div>
+        <h1 id="hero-title" class="reveal" style="--d:.05s">
+          <span>Building reliable</span>
+          <span>systems for the <em>cloud</em>.</span>
+        </h1>
 
-    <!-- Hobbies -->
-    <div class="hobbies-card reveal-ab" style="transition-delay:0.4s;">
-      <div class="hobbies-title">Hobbies & Interests</div>
-      <div class="hobby-grid">
-        <div class="hobby-item"><span class="hobby-emoji"><i class="devicon-steam-original colored"></i></span>Gaming</div>
-        <div class="hobby-item"><span class="hobby-emoji"><i class="devicon-spotify-plain colored"></i></span>Music</div>
-        <div class="hobby-item"><span class="hobby-emoji"><i class="devicon-youtube-plain colored"></i></span>Tech Videos</div>
-        <div class="hobby-item"><span class="hobby-emoji"><i class="devicon-github-original colored"></i></span>Problem Solving</div>
-      </div>
-    </div>
-  </div>
-</div>
+        <div class="hero-bottom">
+          <div class="hero-copy reveal" style="--d:.12s">
+            <p class="lede">
+              I'm a self-taught cloud engineer turning Linux, Python and networking
+              fundamentals into tools that are private, fast and genuinely useful.
+            </p>
 
-<script>
-(function(){
-  const els=document.querySelectorAll('.reveal-ab');
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.12});
-  els.forEach(el=>obs.observe(el));
-})();
-</script>
-</section>
-<!-- SKILLS SECTION -->
-<section id="skills" style="position:relative;z-index:1;padding:6rem 6%;border-top:1px solid rgba(255,255,255,0.08);">
-<style>
-.skills-inner{max-width:1180px;margin:0 auto;}
+            <div class="hero-actions">
+              <a class="btn" href="#work">
+                Explore selected work
+                <svg class="icon"><use href="#i-arrow-down"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#contact">
+                Get in touch
+                <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
 
-/* Category tabs */
-.skill-tabs{display:flex;gap:0.5rem;margin-bottom:2.5rem;flex-wrap:wrap;}
-.skill-tab{padding:0.5rem 1.3rem;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#9896ab;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.25s;letter-spacing:0.04em;font-family:'Manrope',sans-serif;}
-.skill-tab.active,.skill-tab:hover{background:rgba(91,78,248,0.2);border-color:rgba(91,78,248,0.5);color:#fff;}
-.skill-tab.active{box-shadow:0 0 16px rgba(91,78,248,0.25);}
-
-/* Category panel */
-.skill-panel{display:none;}.skill-panel.active{display:block;}
-
-/* Progress bar cards */
-.skills-progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem;}
-.spcard{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.4rem 1.6rem;transition:border-color 0.3s,transform 0.3s;}
-.spcard:hover{border-color:rgba(91,78,248,0.4);transform:translateY(-3px);}
-.spcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
-.spcard-left{display:flex;align-items:center;gap:12px;}
-.skill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
-.skill-name{font-size:0.95rem;font-weight:700;color:#fff;}
-.skill-level{font-size:0.75rem;color:#9896ab;margin-top:1px;}
-.skill-pct{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;color:#a78bfa;}
-.bar-track{height:6px;background:rgba(255,255,255,0.07);border-radius:999px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:999px;width:0%;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
-.bar-purple{background:linear-gradient(90deg,#5b4ef8,#a78bfa);}
-.bar-cyan{background:linear-gradient(90deg,#06b6d4,#67e8f9);}
-.bar-green{background:linear-gradient(90deg,#10b981,#6ee7b7);}
-.bar-amber{background:linear-gradient(90deg,#f59e0b,#fcd34d);}
-
-/* Glowing cards grid */
-.glow-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;}
-.glow-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:default;transition:all 0.3s;position:relative;overflow:hidden;}
-.glow-card::before{content:'';position:absolute;inset:0;border-radius:14px;opacity:0;transition:opacity 0.3s;}
-.glow-card:hover{transform:translateY(-4px);}
-.glow-card:hover::before{opacity:1;}
-.gc-purple::before{background:radial-gradient(circle at 50% 0%,rgba(91,78,248,0.18),transparent 70%);}
-.gc-cyan::before{background:radial-gradient(circle at 50% 0%,rgba(6,182,212,0.18),transparent 70%);}
-.gc-green::before{background:radial-gradient(circle at 50% 0%,rgba(16,185,129,0.18),transparent 70%);}
-.gc-amber::before{background:radial-gradient(circle at 50% 0%,rgba(245,158,11,0.18),transparent 70%);}
-.glow-card:hover{border-color:rgba(91,78,248,0.4);}
-.gc-cyan:hover{border-color:rgba(6,182,212,0.4);}
-.gc-green:hover{border-color:rgba(16,185,129,0.4);}
-.gc-amber:hover{border-color:rgba(245,158,11,0.4);}
-.gc-icon{font-size:26px;position:relative;z-index:1;}.gc-icon i{font-size:28px;}.skill-icon i{font-size:22px;}.fact-icon i{font-size:18px;}.hobby-emoji i{font-size:22px;}.goal-icon i{font-size:20px;}
-.gc-name{font-size:0.82rem;font-weight:700;color:#fff;position:relative;z-index:1;}
-.gc-tag{font-size:0.7rem;color:#9896ab;position:relative;z-index:1;}
-.gc-badge{font-size:0.65rem;padding:2px 8px;border-radius:999px;font-weight:700;position:relative;z-index:1;}
-.badge-learning{background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3);}
-.badge-current{background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);}
-.badge-future{background:rgba(91,78,248,0.15);color:#a78bfa;border:1px solid rgba(91,78,248,0.3);}
-
-/* Computer skills special row */
-.comp-skills-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.75rem;margin-top:1.5rem;}
-.comp-chip{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.7rem 0.9rem;display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;color:#b0aec0;transition:all 0.25s;}
-.comp-chip:hover{background:rgba(91,78,248,0.12);border-color:rgba(91,78,248,0.35);color:#fff;transform:translateY(-2px);}
-.comp-chip-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);flex-shrink:0;}
-
-/* reveal */
-.reveal-sk{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.reveal-sk.vis{opacity:1;transform:translateY(0);}
-
-@media(max-width:768px){
-  .skills-progress-grid{grid-template-columns:1fr;}
-  .glow-cards-grid{grid-template-columns:repeat(2,1fr);}
-}
-</style>
-
-<div class="skills-inner">
-  <div class="reveal-sk">
-    <div class="sec-tag"><span class="sec-tag-dot"></span>My Skills</div>
-    <h2 class="sec-title">What I <span class="grad2">Know & Learn</span></h2>
-    <p class="sec-sub">Honest skill levels — where I am today and where I'm heading tomorrow.</p>
-  </div>
-
-  <!-- Tabs -->
-  <div class="skill-tabs reveal-sk" style="transition-delay:0.1s;">
-    <button class="skill-tab active" onclick="switchTab('current')">Current Skills</button>
-    <button class="skill-tab" onclick="switchTab('learning')">Learning Now</button>
-    <button class="skill-tab" onclick="switchTab('computer')">Computer Skills</button>
-    <button class="skill-tab" onclick="switchTab('future')">Future Goals</button>
-  </div>
-
-  <!-- CURRENT SKILLS -->
-  <div class="skill-panel active" id="tab-current">
-    <div class="skills-progress-grid">
-      <div class="spcard reveal-sk" style="transition-delay:0.15s;">
-        <div class="spcard-top">
-          <div class="spcard-left">
-            <div class="skill-icon" style="background:rgba(91,78,248,0.18);"><i class="devicon-python-plain colored"></i></div>
-            <div><div class="skill-name">Python</div><div class="skill-level">Scripting & Automation</div></div>
+            <dl class="hero-meta">
+              <div>
+                <dt>Focus</dt>
+                <dd>Cloud &amp; infrastructure</dd>
+              </div>
+              <div>
+                <dt>Currently</dt>
+                <dd>AWS Cloud Practitioner</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd><span class="live-dot"></span>Open to internships</dd>
+              </div>
+            </dl>
           </div>
-          <div class="skill-pct">65%</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill bar-purple" data-width="65"></div></div>
-      </div>
-      <div class="spcard reveal-sk" style="transition-delay:0.2s;">
-        <div class="spcard-top">
-          <div class="spcard-left">
-            <div class="skill-icon" style="background:rgba(6,182,212,0.18);"><i class="devicon-linux-plain colored"></i></div>
-            <div><div class="skill-name">Linux / Terminal</div><div class="skill-level">Daily Driver</div></div>
+
+          <div class="hero-card reveal" style="--d:.2s">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-path">raj@cloud: ~/profile.yaml</span>
+                <span class="code-lang">YAML</span>
+              </div>
+              <div class="code-body" aria-label="Profile summary">
+<pre><span class="c"># whoami</span>
+<span class="k">name</span>: <span class="s">"Raj Gupta"</span>
+<span class="k">role</span>: <span class="s">"Cloud Engineer (in progress)"</span>
+<span class="k">base</span>: <span class="s">"Bhilai, India"</span>
+
+<span class="k">focus</span>:
+  - <span class="s">Linux &amp; networking</span>
+  - <span class="s">Python automation</span>
+  - <span class="s">AWS fundamentals</span>
+
+<span class="k">currently</span>: <span class="s">"AWS Cloud Practitioner"</span>
+<span class="k">open_to_work</span>: <span class="b">true</span><span class="caret"></span></pre>
+              </div>
+              <div class="code-foot">
+                <span><i class="live-dot"></i>available for internships</span>
+                <span class="mono"><span data-clock>--:--</span> IST</span>
+              </div>
+            </div>
+            <p class="code-caption mono">// no cookies. no trackers. just work.</p>
           </div>
-          <div class="skill-pct">70%</div>
         </div>
-        <div class="bar-track"><div class="bar-fill bar-cyan" data-width="70"></div></div>
       </div>
-      <div class="spcard reveal-sk" style="transition-delay:0.25s;">
-        <div class="spcard-top">
-          <div class="spcard-left">
-            <div class="skill-icon" style="background:rgba(16,185,129,0.18);"><i class="devicon-networkx-plain colored"></i></div>
-            <div><div class="skill-name">Networking</div><div class="skill-level">TCP/IP, DNS, Subnets</div></div>
+
+      <div class="hero-scroll mono" aria-hidden="true">
+        <span>Scroll to explore</span>
+        <svg class="icon"><use href="#i-arrow-down"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Linux</span><b>✦</b><span>Python</span><b>✦</b><span>AWS</span><b>✦</b><span>Networking</span><b>✦</b><span>Docker</span><b>✦</b><span>Git</span><b>✦</b><span>Bash</span><b>✦</b><span>SQLite</span><b>✦</b>
+        </div>
+        <div class="marquee-group">
+          <span>Linux</span><b>✦</b><span>Python</span><b>✦</b><span>AWS</span><b>✦</b><span>Networking</span><b>✦</b><span>Docker</span><b>✦</b><span>Git</span><b>✦</b><span>Bash</span><b>✦</b><span>SQLite</span><b>✦</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">02</span>Selected work</p>
+          <div class="section-head-row">
+            <h2 id="work-title">Things I've <em>shipped</em>.</h2>
+            <p class="section-note mono">3 projects · all open source<br/>2 live on GitHub Pages</p>
           </div>
-          <div class="skill-pct">60%</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill bar-green" data-width="60"></div></div>
-      </div>
-      <div class="spcard reveal-sk" style="transition-delay:0.3s;">
-        <div class="spcard-top">
-          <div class="spcard-left">
-            <div class="skill-icon" style="background:rgba(245,158,11,0.18);"><i class="devicon-git-plain colored"></i></div>
-            <div><div class="skill-name">Git & GitHub</div><div class="skill-level">Version Control</div></div>
+          <p class="section-sub">
+            Real users, real constraints. Each project runs without a backend,
+            respects the people using it, and is still being sharpened.
+          </p>
+        </header>
+
+        <!-- Project 01 -->
+        <article class="project reveal">
+          <div class="project-copy">
+            <p class="project-index mono"><span>01</span>Personal finance · PWA</p>
+            <h3>Dhan</h3>
+            <p class="project-tagline">Money, clearly.</p>
+            <p class="project-desc">
+              A private, local-first money tracker built for Indian salaries, UPI
+              spending and ITR season. Integer-paise accounting, budgets, goals,
+              tax estimates and optional Google Sheets sync — with no account and
+              no server.
+            </p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Vanilla JS</li>
+              <li>LocalStorage</li>
+              <li>PWA</li>
+              <li>Apps Script</li>
+              <li>SVG charts</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://rajguptacode.github.io/dhan-money-tracker/" target="_blank" rel="noopener">
+                Live app <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a href="https://github.com/rajguptacode/dhan-money-tracker" target="_blank" rel="noopener">
+                Source <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
           </div>
-          <div class="skill-pct">55%</div>
+
+          <div class="visual visual-dhan">
+            <div class="mock mock-dhan" aria-hidden="true">
+              <div class="mock-top">
+                <span class="mock-brand">dhan<span>.</span></span>
+                <span class="mock-nav">Overview&nbsp;&nbsp;Activity&nbsp;&nbsp;Plan&nbsp;&nbsp;Tax</span>
+                <span class="mock-avatar">RG</span>
+              </div>
+              <div class="dhan-balance">
+                <span class="dhan-label">Net worth</span>
+                <span class="dhan-amount">₹1,84,250<span class="dhan-paise">.00</span></span>
+                <span class="dhan-delta">↑ ₹12,400 this month</span>
+              </div>
+              <svg class="dhan-spark" viewBox="0 0 320 44" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#b5761f"/><stop offset="1" stop-color="#b5761f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4 L320 44 L0 44 Z" fill="url(#sparkfill)" opacity=".22"/>
+                <path d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4" fill="none" stroke="#b5761f" stroke-width="2"/>
+              </svg>
+              <div class="dhan-grid">
+                <div class="dhan-card">
+                  <span class="dhan-card-label">Car fund</span>
+                  <strong>₹42,000</strong>
+                  <div class="dhan-bar"><i style="width:19%"></i></div>
+                  <small>19% of ₹22,00,000</small>
+                </div>
+                <div class="dhan-card">
+                  <span class="dhan-card-label">This month</span>
+                  <div class="dhan-row"><span>Food</span><b>₹4,200</b></div>
+                  <div class="dhan-row"><span>Travel</span><b>₹1,800</b></div>
+                  <div class="dhan-row"><span>Bills</span><b>₹2,150</b></div>
+                </div>
+              </div>
+              <div class="dhan-foot">No account · No server · Your data stays here</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project project-flip reveal">
+          <div class="project-copy">
+            <p class="project-index mono"><span>02</span>Accessible learning · PWA</p>
+            <h3>Shruti</h3>
+            <p class="project-tagline">Notes you can hear.</p>
+            <p class="project-desc">
+              A browser-based study companion that reads notes aloud in English,
+              Hindi and Hinglish. Sentence-level focus, a sleep timer, offline
+              audio and a neural voice that runs entirely on-device.
+            </p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Web Speech API</li>
+              <li>ONNX</li>
+              <li>Service Worker</li>
+              <li>PWA</li>
+              <li>No build step</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://rajguptacode.github.io/shruti/" target="_blank" rel="noopener">
+                Live app <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a href="https://github.com/rajguptacode/shruti" target="_blank" rel="noopener">
+                Source <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="visual visual-shruti">
+            <div class="mock mock-shruti" aria-hidden="true">
+              <div class="mock-top">
+                <span class="mock-brand">श्रुति <em>Shruti</em></span>
+                <span class="mock-pill">Library</span>
+              </div>
+              <div class="shruti-note">
+                <span class="shruti-kicker">Class 10 · Biology</span>
+                <h4>Chapter 4 — Life Processes</h4>
+                <p>
+                  <span>Nutrition is the process of taking in food for energy and growth.</span>
+                  <mark>Respiration is the breakdown of food to release energy inside cells.</mark>
+                  <span>Transportation moves materials through the body.</span>
+                </p>
+              </div>
+              <div class="shruti-player">
+                <span class="shruti-play">▶</span>
+                <div class="shruti-wave">
+                  <i style="height:24%"></i><i style="height:52%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:34%"></i><i style="height:70%"></i><i style="height:94%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:42%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:26%"></i>
+                </div>
+                <span class="shruti-time">01:24 / 04:10</span>
+              </div>
+              <div class="shruti-langs">
+                <span class="on">EN</span><span>हिं</span><span>Hinglish</span>
+                <span class="shruti-speed">1×</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project reveal">
+          <div class="project-copy">
+            <p class="project-index mono"><span>03</span>Infrastructure · CLI</p>
+            <h3>CloudOps Sentinel</h3>
+            <p class="project-tagline">Incidents, explained.</p>
+            <p class="project-desc">
+              A CLI-first monitoring and incident-analysis platform for Linux. It
+              collects metrics, correlates signals, diagnoses probable causes with
+              evidence, and writes reports — fully offline, with a nine-tab live TUI.
+            </p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li>
+              <li>Typer</li>
+              <li>Rich</li>
+              <li>SQLite</li>
+              <li>psutil</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/rajguptacode/cloud-incident-assistant" target="_blank" rel="noopener">
+                View on GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="visual visual-sentinel">
+            <div class="mock mock-sentinel" aria-hidden="true">
+              <div class="term-top">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span>sentinel monitor</span>
+                <span>9 tabs</span>
+              </div>
+              <div class="term-body">
+                <div class="term-brand">CLOUDOPS <b>SENTINEL</b><span class="term-brand-line"></span></div>
+                <div class="term-host"><span>HOST</span> bhilai-laptop <span>UPTIME</span> 14d 06h</div>
+                <div class="term-row"><span class="term-label">CPU</span><span class="term-bar"><i style="width:42%"></i></span><span class="term-val">42%</span></div>
+                <div class="term-row"><span class="term-label">MEM</span><span class="term-bar"><i class="warn" style="width:68%"></i></span><span class="term-val">68%</span></div>
+                <div class="term-row"><span class="term-label">DISK</span><span class="term-bar"><i style="width:51%"></i></span><span class="term-val">51%</span></div>
+                <div class="term-row"><span class="term-label">NET</span><span class="term-bar"><i style="width:27%"></i></span><span class="term-val">1.2 MB/s</span></div>
+                <div class="term-incident">
+                  <span class="term-alert">● INC-000001</span>
+                  <span>CPU_SPIKE · HIGH</span>
+                  <span class="term-status">diagnosing…</span>
+                </div>
+                <div class="term-cause">
+                  <span>→ probable cause</span> runaway build process
+                  <br/><span>confidence</span> 87% · <span>evidence</span> 6 signals
+                </div>
+              </div>
+              <div class="term-tabs">1 Overview&nbsp;&nbsp;·&nbsp;&nbsp;2 CPU&nbsp;&nbsp;·&nbsp;&nbsp;3 Memory&nbsp;&nbsp;·&nbsp;&nbsp;4 Disk&nbsp;&nbsp;·&nbsp;&nbsp;…&nbsp;&nbsp;·&nbsp;&nbsp;9 Analytics</div>
+            </div>
+          </div>
+        </article>
+
+        <p class="more-work reveal">
+          More experiments live on
+          <a href="https://github.com/rajguptacode" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">03</span>About</p>
+          <div class="section-head-row">
+            <h2 id="about-title">Self-taught. <em>Systems-minded.</em></h2>
+            <p class="section-note mono">Bhilai, India<br/>IST · UTC+5:30</p>
+          </div>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-lead reveal">
+            <p class="about-big">
+              I didn't start with a CS degree. I started with a broken Linux
+              install and a lot of curiosity.
+            </p>
+            <ul class="about-facts">
+              <li>
+                <svg class="icon"><use href="#i-pin"/></svg>
+                <span>Based in Bhilai, Chhattisgarh, India</span>
+              </li>
+              <li>
+                <span class="fact-key mono">NOW</span>
+                <span>Working toward AWS Cloud Practitioner</span>
+              </li>
+              <li>
+                <span class="fact-key mono">NEXT</span>
+                <span>Solutions Architect · Terraform</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="about-body reveal" style="--d:.08s">
+            <p>
+              My route into tech wasn't a straight line. A YouTube video about cloud
+              computing turned into a Linux install, then a terminal habit, then a
+              year of learning the unglamorous fundamentals — the shell, processes,
+              permissions, TCP/IP, DNS, subnets, and enough Python to automate the
+              boring parts.
+            </p>
+            <p>
+              Then I started shipping. A finance tracker for Indian salaries and UPI
+              spending. A study app that reads notes aloud in three languages. A
+              monitoring CLI that explains incidents instead of just alerting. Each
+              one taught me more than a tutorial ever could.
+            </p>
+            <p>
+              I care about software that explains itself, respects the people using
+              it, and works without an account. That's the kind of engineer I'm
+              becoming — one careful system at a time.
+            </p>
+
+            <div class="principles">
+              <div class="principle">
+                <span class="mono">01</span>
+                <div><strong>Local-first by default.</strong><p>Your data should stay yours.</p></div>
+              </div>
+              <div class="principle">
+                <span class="mono">02</span>
+                <div><strong>Explain the why.</strong><p>Good tools show their evidence.</p></div>
+              </div>
+              <div class="principle">
+                <span class="mono">03</span>
+                <div><strong>Ship, then sharpen.</strong><p>Real projects teach faster than tutorials.</p></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="bar-track"><div class="bar-fill bar-amber" data-width="55"></div></div>
+
+        <ol class="timeline reveal" aria-label="Journey">
+          <li>
+            <span class="timeline-num mono">Phase 01</span>
+            <h3>The spark</h3>
+            <p>A cloud computing video becomes a Linux install, a terminal habit, and a lot of broken configs.</p>
+          </li>
+          <li>
+            <span class="timeline-num mono">Phase 02</span>
+            <h3>Foundations</h3>
+            <p>Python, networking and Git become daily practice. First scripts, first repositories.</p>
+          </li>
+          <li>
+            <span class="timeline-num mono">Phase 03</span>
+            <h3>Building</h3>
+            <p>Dhan, Shruti and CloudOps Sentinel ship — three production-shaped projects, all open source.</p>
+          </li>
+          <li class="timeline-current">
+            <span class="timeline-num mono">Now</span>
+            <h3>Cloud</h3>
+            <p>Working toward AWS certification and looking for a team to learn from.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section stack" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">04</span>Stack</p>
+          <div class="section-head-row">
+            <h2 id="stack-title">Tools I <em>reach for</em>.</h2>
+            <p class="section-note mono">Honest levels<br/>no percentage bars</p>
+          </div>
+          <p class="section-sub">
+            What I use daily, what I've shipped with, and what I'm actively learning.
+          </p>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-card reveal">
+            <div class="stack-card-head">
+              <span class="mono">01</span>
+              <h3>Systems &amp; cloud</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span>Linux</span><span class="tag tag-daily">Daily</span></li>
+              <li><span>Networking · TCP/IP, DNS, subnets</span><span class="tag tag-ok">Working knowledge</span></li>
+              <li><span>AWS · EC2, S3, IAM</span><span class="tag tag-learn">Learning</span></li>
+              <li><span>Docker</span><span class="tag tag-dim">Exploring</span></li>
+              <li><span>Bash</span><span class="tag tag-ok">Comfortable</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-card reveal" style="--d:.08s">
+            <div class="stack-card-head">
+              <span class="mono">02</span>
+              <h3>Code &amp; data</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span>Python</span><span class="tag tag-ok">Comfortable</span></li>
+              <li><span>JavaScript</span><span class="tag tag-ok">Comfortable</span></li>
+              <li><span>HTML / CSS</span><span class="tag tag-ok">Comfortable</span></li>
+              <li><span>SQLite</span><span class="tag tag-ok">Working knowledge</span></li>
+              <li><span>Git / GitHub</span><span class="tag tag-daily">Daily</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-card reveal" style="--d:.16s">
+            <div class="stack-card-head">
+              <span class="mono">03</span>
+              <h3>Practices</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span>Local-first architecture</span><span class="tag tag-daily">Shipped</span></li>
+              <li><span>PWA &amp; offline support</span><span class="tag tag-daily">Shipped</span></li>
+              <li><span>Accessibility</span><span class="tag tag-learn">Learning</span></li>
+              <li><span>Technical writing</span><span class="tag tag-ok">Comfortable</span></li>
+              <li><span>Debugging</span><span class="tag tag-daily">Daily</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="track reveal">
+          <div class="track-head">
+            <span class="mono">Current track</span>
+            <span class="tag tag-learn">AWS</span>
+          </div>
+          <ol class="track-steps">
+            <li class="active">
+              <span class="track-dot"></span>
+              <div><strong>Cloud Practitioner</strong><small>Studying · foundations</small></div>
+            </li>
+            <li>
+              <span class="track-dot"></span>
+              <div><strong>Solutions Architect</strong><small>Next · associate</small></div>
+            </li>
+            <li>
+              <span class="track-dot"></span>
+              <div><strong>Terraform Associate</strong><small>Planned · infrastructure as code</small></div>
+            </li>
+          </ol>
+          <p class="track-note">A certification is a checkpoint, not the destination.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="contact-head reveal">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-num">05</span>Contact</p>
+          <h2 id="contact-title">Let's build something <em>reliable</em>.</h2>
+        </header>
+
+        <div class="contact-body">
+          <p class="contact-copy reveal">
+            I'm looking for an internship or junior role where I can learn from
+            strong engineers and ship real infrastructure. If that sounds like
+            your team, my inbox is open.
+          </p>
+
+          <div class="contact-actions reveal" style="--d:.08s">
+            <a class="email-link" href="mailto:rajgupta.code@gmail.com">
+              rajgupta.code@gmail.com
+              <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <div class="contact-buttons">
+              <button class="copy-btn" type="button" data-copy="rajgupta.code@gmail.com">
+                <svg class="icon icon-copy"><use href="#i-copy"/></svg>
+                <svg class="icon icon-check"><use href="#i-check"/></svg>
+                <span>Copy email</span>
+              </button>
+              <a class="copy-btn" href="https://github.com/rajguptacode" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-github"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <p class="contact-note">Résumé available on request · Usually replies within a day.</p>
+          </div>
+        </div>
+
+        <div class="contact-meta reveal" style="--d:.14s">
+          <span><i class="live-dot live-dot-dark"></i>Open to internships &amp; junior roles</span>
+          <span class="mono">Bhilai, IN · <span data-clock>--:--</span> IST</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand-footer" href="#top">
+        <span class="brand-mark">RG</span>
+        <span class="brand-text">Raj Gupta<small>Cloud &amp; infrastructure</small></span>
+      </a>
+      <p class="footer-note">Built with intent. No analytics, no cookies.</p>
+      <div class="footer-right">
+        <span class="mono">© <span data-year>2026</span> Raj Gupta</span>
+        <a class="footer-top" href="#top">Back to top <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </div>
+  </footer>
 
-    <div class="glow-cards-grid reveal-sk" style="transition-delay:0.35s;">
-      <div class="glow-card gc-purple"><span class="gc-icon"><i class="devicon-python-plain colored"></i></span><span class="gc-name">Python</span><span class="gc-badge badge-current">Current</span></div>
-      <div class="glow-card gc-cyan"><span class="gc-icon"><i class="devicon-linux-plain colored"></i></span><span class="gc-name">Linux</span><span class="gc-badge badge-current">Daily Use</span></div>
-      <div class="glow-card gc-green"><span class="gc-icon"><i class="devicon-networkx-plain colored"></i></span><span class="gc-name">Networking</span><span class="gc-badge badge-current">Current</span></div>
-      <div class="glow-card gc-amber"><span class="gc-icon"><i class="devicon-git-plain colored"></i></span><span class="gc-name">Git/GitHub</span><span class="gc-badge badge-current">Current</span></div>
-      <div class="glow-card gc-purple"><span class="gc-icon"><i class="devicon-html5-plain colored"></i></span><span class="gc-name">HTML/CSS</span><span class="gc-badge badge-current">Basics</span></div>
-    </div>
-  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
 
-  <!-- LEARNING NOW -->
-  <div class="skill-panel" id="tab-learning">
-    <div class="glow-cards-grid reveal-sk">
-      <div class="glow-card gc-amber"><span class="gc-icon"><i class="devicon-amazonwebservices-plain colored"></i></span><span class="gc-name">AWS</span><span class="gc-tag">EC2, S3, IAM</span><span class="gc-badge badge-learning">Learning</span></div>
-      <div class="glow-card gc-cyan"><span class="gc-icon"><i class="devicon-docker-plain colored"></i></span><span class="gc-name">Docker</span><span class="gc-tag">Containers</span><span class="gc-badge badge-learning">Exploring</span></div>
-      <div class="glow-card gc-purple"><span class="gc-icon"><i class="devicon-git-plain colored"></i></span><span class="gc-name">DevOps</span><span class="gc-tag">CI/CD Basics</span><span class="gc-badge badge-learning">Learning</span></div>
-      <div class="glow-card gc-green"><span class="gc-icon"><i class="devicon-googlecloud-plain colored"></i></span><span class="gc-name">Cloud Security</span><span class="gc-tag">IAM Policies</span><span class="gc-badge badge-learning">Exploring</span></div>
-    </div>
-    <div style="margin-top:1.5rem;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:12px;padding:1.2rem 1.5rem;">
-      <p style="font-size:0.88rem;color:#fcd34d;font-weight:700;margin-bottom:4px;">Currently focused on AWS</p>
-      <p style="font-size:0.83rem;color:#9896ab;line-height:1.7;">Building core AWS knowledge — EC2 instances, S3 storage, IAM roles & policies. Target: AWS Cloud Practitioner certification first.</p>
-    </div>
-  </div>
-
-  <!-- COMPUTER SKILLS -->
-  <div class="skill-panel" id="tab-computer">
-    <div style="margin-bottom:1rem;">
-      <p style="font-size:0.88rem;color:#9896ab;line-height:1.7;">Core computer & productivity skills — the foundation every tech professional needs.</p>
-    </div>
-    <div class="comp-skills-row reveal-sk">
-      <div class="comp-chip"><span class="comp-chip-dot"></span>MS Word</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#06b6d4;"></span>MS Excel</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#a78bfa;"></span>PowerPoint</div>
-      <div class="comp-chip"><span class="comp-chip-dot"></span>Research</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#06b6d4;"></span>Vibe Coding</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#a78bfa;"></span>Design Basics</div>
-      <div class="comp-chip"><span class="comp-chip-dot"></span>Data Entry</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#06b6d4;"></span>Internet Research</div>
-      <div class="comp-chip"><span class="comp-chip-dot" style="background:#a78bfa;"></span>File Management</div>
-      <div class="comp-chip"><span class="comp-chip-dot"></span>Troubleshooting</div>
-    </div>
-    <div style="margin-top:1.5rem;background:rgba(91,78,248,0.06);border:1px solid rgba(91,78,248,0.2);border-radius:12px;padding:1.2rem 1.5rem;">
-      <p style="font-size:0.88rem;color:#a78bfa;font-weight:700;margin-bottom:4px;">Well-rounded computer literacy</p>
-      <p style="font-size:0.83rem;color:#9896ab;line-height:1.7;">Comfortable with all major computer tasks — from documentation & spreadsheets to creative work and research. A solid base for any tech role.</p>
-    </div>
-  </div>
-
-  <!-- FUTURE GOALS -->
-  <div class="skill-panel" id="tab-future">
-    <div class="glow-cards-grid reveal-sk">
-      <div class="glow-card gc-purple"><span class="gc-icon"><i class="devicon-amazonwebservices-plain colored"></i></span><span class="gc-name">Cloud Architecture</span><span class="gc-tag">AWS Solutions Architect</span><span class="gc-badge badge-future">Target</span></div>
-      <div class="glow-card gc-cyan"><span class="gc-icon"><i class="devicon-kubernetes-plain colored"></i></span><span class="gc-name">Kubernetes</span><span class="gc-tag">Container Orchestration</span><span class="gc-badge badge-future">Planned</span></div>
-      <div class="glow-card gc-green"><span class="gc-icon"><i class="devicon-terraform-plain colored"></i></span><span class="gc-name">Terraform</span><span class="gc-tag">Infrastructure as Code</span><span class="gc-badge badge-future">Planned</span></div>
-      <div class="glow-card gc-amber"><span class="gc-icon"><i class="devicon-azure-plain colored"></i></span><span class="gc-name">Cybersecurity</span><span class="gc-tag">Cloud Security</span><span class="gc-badge badge-future">Exploring</span></div>
-      <div class="glow-card gc-purple"><span class="gc-icon"><i class="devicon-grafana-original colored"></i></span><span class="gc-name">Monitoring</span><span class="gc-tag">Grafana, CloudWatch</span><span class="gc-badge badge-future">Planned</span></div>
-      <div class="glow-card gc-cyan"><span class="gc-icon"><i class="devicon-pytorch-plain colored"></i></span><span class="gc-name">AI on Cloud</span><span class="gc-tag">AWS SageMaker</span><span class="gc-badge badge-future">Dream Goal</span></div>
-    </div>
-    <div style="margin-top:1.5rem;background:rgba(91,78,248,0.06);border:1px solid rgba(91,78,248,0.2);border-radius:12px;padding:1.2rem 1.5rem;">
-      <p style="font-size:0.88rem;color:#a78bfa;font-weight:700;margin-bottom:4px;">The ultimate goal: Cloud Architect 🏆</p>
-      <p style="font-size:0.83rem;color:#9896ab;line-height:1.7;">Cloud Architects are the highest-paid engineers in tech. Average ₹40–80 LPA in India, $150K+ globally. Every skill I learn today is a step toward this title.</p>
-    </div>
-  </div>
-
-</div>
-
-<script>
-function switchTab(tab){
-  document.querySelectorAll('.skill-tab').forEach((t,i)=>{
-    const tabs=['current','learning','computer','future'];
-    t.classList.toggle('active',tabs[i]===tab);
-  });
-  document.querySelectorAll('.skill-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  animateBars();
-}
-function animateBars(){
-  document.querySelectorAll('.bar-fill').forEach(bar=>{
-    bar.style.width='0%';
-    setTimeout(()=>{bar.style.width=bar.dataset.width+'%';},100);
-  });
-}
-(function(){
-  const els=document.querySelectorAll('#skills .reveal-sk');
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('vis');animateBars();}
-    });
-  },{threshold:0.1});
-  els.forEach(el=>obs.observe(el));
-})();
-</script>
-</section>
-<div class="ph" id="projects"><p>Projects — Coming Soon</p></div>
-<div class="ph" id="contact"><p>Contact — Coming Soon</p></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-// STARFIELD
-(function(){
-  const c=document.getElementById('bg-canvas');
-  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,2));
-  r.setSize(innerWidth,innerHeight);
-  r.setClearColor(0x12111a,1);
-  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,2000);
-  cam.position.z=700;
-  const N=2000,p=new Float32Array(N*3),col=new Float32Array(N*3);
-  const cols=[new THREE.Color(0xffffff),new THREE.Color(0x9896ab),new THREE.Color(0x7c6fff),new THREE.Color(0x06b6d4)];
-  for(let i=0;i<N;i++){p[i*3]=(Math.random()-.5)*2200;p[i*3+1]=(Math.random()-.5)*2200;p[i*3+2]=(Math.random()-.5)*2200;const cl=cols[Math.floor(Math.random()*4)];col[i*3]=cl.r;col[i*3+1]=cl.g;col[i*3+2]=cl.b;}
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(p,3));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const m=new THREE.PointsMaterial({size:1.3,vertexColors:true,transparent:true,opacity:0.7});
-  const pts=new THREE.Points(g,m);sc.add(pts);
-  let mx=0,my=0,tx=0,ty=0;
-  document.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;});
-  window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
-  let t=0;(function loop(){requestAnimationFrame(loop);t+=0.0004;tx+=(mx-tx)*0.03;ty+=(my-ty)*0.03;pts.rotation.y=t+tx*0.15;pts.rotation.x=ty*0.08;r.render(sc,cam);})();
-})();
-
-// TYPEWRITER
-(function(){
-  const el=document.getElementById('tw');if(!el)return;
-  const words=['Cloud Engineer','Python Learner','Linux Explorer','Network Builder','Tech Dreamer'];
-  let wi=0,ci=0,del=false,hold=false;
-  function go(){const w=words[wi];if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){hold=true;setTimeout(()=>{hold=false;del=true;},1800);return;}}else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}if(!hold)setTimeout(go,del?55:90);}
-  setTimeout(go,1700);
-})();
-
-// PARTICLES
-(function(){
-  const cv=document.getElementById('pcv');if(!cv)return;
-  const ctx=cv.getContext('2d');
-  function rs(){cv.width=cv.parentElement.offsetWidth;cv.height=cv.parentElement.offsetHeight;}
-  rs();window.addEventListener('resize',rs);
-  const cx=()=>cv.width/2,cy=()=>cv.height/2;
-  const CL=['#7c6fff','#06b6d4','#a78bfa','#ffffff'];
-  function mkP(){return{a:Math.random()*Math.PI*2,r:75+Math.random()*115,sp:(Math.random()*.004+.001)*(Math.random()<.5?1:-1),sz:Math.random()*2+.5,c:CL[Math.floor(Math.random()*4)],al:Math.random()*.55+.1,tw:Math.random()*Math.PI*2,ts:Math.random()*.04+.01};}
-  const ps=Array.from({length:50},mkP);
-  (function loop(){requestAnimationFrame(loop);ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.a+=p.sp;p.tw+=p.ts;const x=cx()+Math.cos(p.a)*p.r,y=cy()+Math.sin(p.a)*p.r*.72,a=p.al*(.5+.5*Math.sin(p.tw));ctx.save();ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=7;ctx.beginPath();ctx.arc(x,y,p.sz,0,Math.PI*2);ctx.fill();ctx.restore();});})();
-  const img=document.getElementById('char-img');
-  if(img){document.addEventListener('mousemove',e=>{const dx=(e.clientX/innerWidth-.5)*16,dy=(e.clientY/innerHeight-.5)*11;img.style.transform=`translateX(calc(-50% + ${dx}px)) translateY(${dy}px)`;});}
-})();
-
-// NAV
-(function(){
-  const links=document.querySelectorAll('.nav-links a');
-  const secs=[...document.querySelectorAll('section[id],[id]')];
-  window.addEventListener('scroll',()=>{
-    let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-150)cur=s.id;});
-    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
-    document.getElementById('navbar').style.background=scrollY>60?'rgba(18,17,26,0.97)':'rgba(18,17,26,0.88)';
-  },{passive:true});
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});}));
-})();
-
-// CURSOR GLOW
-(function(){const g=document.getElementById('cursor-glow');document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});})();
-</script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
