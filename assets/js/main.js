@@ -103,7 +103,10 @@
   const menuBtn = $(".menu-btn");
   const mobileMenu = $("#mobile-menu");
 
+  const menuIsOpen = () => document.body.classList.contains("menu-open");
+
   const setMenu = (open) => {
+    const wasOpen = menuIsOpen();
     document.body.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
 
@@ -113,11 +116,22 @@
     }
 
     if (mobileMenu) mobileMenu.setAttribute("aria-hidden", String(!open));
+
+    if (open) {
+      const firstLink = $("a", mobileMenu);
+      if (firstLink) {
+        window.setTimeout(() => {
+          if (menuIsOpen()) firstLink.focus();
+        }, 30);
+      }
+    } else if (wasOpen && menuBtn) {
+      menuBtn.focus();
+    }
   };
 
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener("click", () => {
-      setMenu(!document.body.classList.contains("menu-open"));
+      setMenu(!menuIsOpen());
     });
 
     $$("a", mobileMenu).forEach((link) => {
@@ -125,14 +139,34 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
+      if (!menuIsOpen()) return;
+
+      if (event.key === "Escape") {
         setMenu(false);
-        menuBtn.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = [menuBtn, ...$$("a, button", mobileMenu)].filter(
+        (el) => el && el.getClientRects().length
+      );
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 980 && document.body.classList.contains("menu-open")) {
+      if (window.innerWidth > 980 && menuIsOpen()) {
         setMenu(false);
       }
     });
