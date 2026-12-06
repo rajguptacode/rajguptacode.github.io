@@ -129,7 +129,8 @@
 
   <main id="main" tabindex="-1">
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-hero aria-labelledby="hero-title">
+      <div class="hero-spot" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span></div>
 
@@ -139,9 +140,9 @@
           <p class="hero-loc mono">Bhilai, IN · 21.19°N 81.35°E</p>
         </div>
 
-        <h1 id="hero-title" class="reveal" style="--d:.05s">
-          <span>Building reliable</span>
-          <span>systems for the <em>cloud</em>.</span>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span>Building reliable</span></span>
+          <span class="line"><span>systems for the <em>cloud</em><span class="title-dot">.</span></span></span>
         </h1>
 
         <div class="hero-bottom">
@@ -152,11 +153,11 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn" href="#work">
+              <a class="btn" href="#work" data-magnetic>
                 Explore selected work
-                <svg class="icon"><use href="#i-arrow-down"/></svg>
+                <svg class="icon icon-down"><use href="#i-arrow-down"/></svg>
               </a>
-              <a class="btn btn-ghost" href="#contact">
+              <a class="btn btn-ghost" href="#contact" data-magnetic>
                 Get in touch
                 <svg class="icon"><use href="#i-arrow-up-right"/></svg>
               </a>
@@ -178,7 +179,7 @@
             </dl>
           </div>
 
-          <div class="hero-card reveal" style="--d:.2s">
+          <div class="hero-card reveal" style="--d:.2s" data-tilt>
             <div class="code-card">
               <div class="code-head">
                 <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -271,7 +272,7 @@
             </div>
           </div>
 
-          <div class="visual visual-dhan">
+          <div class="visual visual-dhan" data-tilt>
             <div class="mock mock-dhan" aria-hidden="true">
               <div class="mock-top">
                 <span class="mock-brand">dhan<span>.</span></span>
@@ -289,8 +290,8 @@
                     <stop stop-color="#b5761f"/><stop offset="1" stop-color="#b5761f" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
-                <path d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4 L320 44 L0 44 Z" fill="url(#sparkfill)" opacity=".22"/>
-                <path d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4" fill="none" stroke="#b5761f" stroke-width="2"/>
+                <path class="dhan-spark-fill" d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4 L320 44 L0 44 Z" fill="url(#sparkfill)" opacity=".22"/>
+                <path class="dhan-spark-line" pathLength="1" d="M0 36 L24 32 L48 34 L72 26 L96 29 L120 21 L144 24 L168 17 L192 20 L216 12 L240 15 L264 8 L288 11 L320 4" fill="none" stroke="#b5761f" stroke-width="2"/>
               </svg>
               <div class="dhan-grid">
                 <div class="dhan-card">
@@ -339,7 +340,7 @@
             </div>
           </div>
 
-          <div class="visual visual-shruti">
+          <div class="visual visual-shruti" data-tilt>
             <div class="mock mock-shruti" aria-hidden="true">
               <div class="mock-top">
                 <span class="mock-brand">श्रुति <em>Shruti</em></span>
@@ -394,7 +395,7 @@
             </div>
           </div>
 
-          <div class="visual visual-sentinel">
+          <div class="visual visual-sentinel" data-tilt>
             <div class="mock mock-sentinel" aria-hidden="true">
               <div class="term-top">
                 <span class="term-dots"><i></i><i></i><i></i></span>
@@ -461,6 +462,22 @@
                 <span>Solutions Architect · Terraform</span>
               </li>
             </ul>
+
+            <div class="now-card">
+              <div class="now-head">
+                <span class="now-label"><i class="live-dot"></i>Right now</span>
+                <span class="mono">Bhilai · IST</span>
+              </div>
+              <p>
+                Deep in AWS Cloud Practitioner prep, sharpening CloudOps
+                Sentinel's diagnosis engine, and looking for a team to learn from.
+              </p>
+              <ul class="now-tags">
+                <li>AWS CCP</li>
+                <li>CloudOps Sentinel</li>
+                <li>Open to internships</li>
+              </ul>
+            </div>
           </div>
 
           <div class="about-body reveal" style="--d:.08s">
@@ -610,6 +627,7 @@
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-grid-bg" aria-hidden="true"></div>
+      <span class="contact-mark" aria-hidden="true">RG</span>
       <div class="wrap">
         <header class="contact-head reveal">
           <p class="eyebrow eyebrow-dark"><span class="eyebrow-num">05</span>Contact</p>

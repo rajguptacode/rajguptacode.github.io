@@ -14,13 +14,20 @@ python3 -m http.server 4173
 - Self-hosted fonts (Sora, Inter, JetBrains Mono, Instrument Serif)
 - No trackers, no third-party requests
 
+## Motion
+
+- Scroll reveals, masked headings and a timeline scroll-fill
+- Pointer spotlight, parallax, card tilt and magnetic buttons on fine pointers
+- Small in-mock animations: sparkline draw, waveform, metric bars and scanline
+- Everything respects `prefers-reduced-motion`; no motion is required to read the site
+
 ## Structure
 
 ```
 index.html            # all content
 assets/css/style.css  # design system + layout
 assets/css/fonts.css  # @font-face declarations
-assets/js/main.js     # clock, menu, nav state, reveals, copy email
+assets/js/main.js     # clock, menu, nav state, reveals, motion, copy email
 assets/fonts/         # woff2 files
 assets/og.png         # 1200x630 social preview
 assets/favicon.svg    # RG monogram

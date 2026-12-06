@@ -53,6 +53,21 @@
     })
     .filter(Boolean);
 
+  const timeline = $(".timeline");
+
+  const updateTimeline = () => {
+    if (!timeline) return;
+
+    const rect = timeline.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    const progress = Math.min(
+      1,
+      Math.max(0, (viewport * 0.88 - rect.top) / (rect.height + viewport * 0.3))
+    );
+
+    timeline.style.setProperty("--fill", `${(progress * 100).toFixed(1)}%`);
+  };
+
   const updateActiveLink = () => {
     const probe = window.innerHeight * 0.34;
     let current = null;
@@ -65,6 +80,8 @@
     navLinks.forEach((link) => {
       const isActive = Boolean(current) && link.getAttribute("href") === `#${current.id}`;
       link.classList.toggle("active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   };
 
@@ -80,6 +97,7 @@
     }
 
     updateActiveLink();
+    updateTimeline();
     scrollQueued = false;
   };
 
@@ -93,6 +111,8 @@
     },
     { passive: true }
   );
+
+  window.addEventListener("resize", updateTimeline, { passive: true });
 
   onScroll();
 
@@ -193,6 +213,97 @@
     );
 
     reveals.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Pointer choreography                                                */
+  /* ------------------------------------------------------------------ */
+
+  $$(".shruti-wave i").forEach((bar, index) => {
+    bar.style.setProperty("--i", String(index));
+  });
+
+  if (!reduceMotion) {
+    const hero = $("[data-hero]");
+
+    if (hero) {
+      let heroFrame;
+
+      hero.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || heroFrame) return;
+
+        heroFrame = window.requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+          const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+          hero.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`);
+          hero.style.setProperty("--my", `${(y * 100).toFixed(2)}%`);
+          hero.style.setProperty("--hx", `${((x - 0.5) * 18).toFixed(2)}px`);
+          hero.style.setProperty("--hy", `${((y - 0.5) * 12).toFixed(2)}px`);
+
+          heroFrame = null;
+        });
+      });
+
+      hero.addEventListener("pointerleave", () => {
+        if (heroFrame) {
+          window.cancelAnimationFrame(heroFrame);
+          heroFrame = null;
+        }
+        hero.style.setProperty("--hx", "0px");
+        hero.style.setProperty("--hy", "0px");
+      });
+    }
+
+    $$("[data-tilt]").forEach((el) => {
+      let frame;
+
+      el.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || frame) return;
+
+        frame = window.requestAnimationFrame(() => {
+          const rect = el.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          const strength = el.classList.contains("hero-card") ? 3.2 : 4.5;
+
+          el.style.setProperty("--rx", `${((0.5 - y) * strength * 2).toFixed(2)}deg`);
+          el.style.setProperty("--ry", `${((x - 0.5) * strength * 2).toFixed(2)}deg`);
+          el.style.setProperty("--gx", `${(x * 100).toFixed(2)}%`);
+          el.style.setProperty("--gy", `${(y * 100).toFixed(2)}%`);
+
+          frame = null;
+        });
+      });
+
+      el.addEventListener("pointerleave", () => {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = null;
+        }
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    $$("[data-magnetic]").forEach((el) => {
+      el.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+
+        const rect = el.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+
+        el.style.setProperty("--mag-x", `${x.toFixed(2)}px`);
+        el.style.setProperty("--mag-y", `${y.toFixed(2)}px`);
+      });
+
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--mag-x", "0px");
+        el.style.setProperty("--mag-y", "0px");
+      });
+    });
   }
 
   /* ------------------------------------------------------------------ */
