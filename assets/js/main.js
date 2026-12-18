@@ -43,6 +43,10 @@
 
   const progressBar = $(".progress span");
   const nav = $("#nav");
+  const hero = $("[data-hero]");
+  const visuals = $$(".visual");
+  const contactSection = $("#contact");
+  const contactMark = $(".contact-mark");
   let scrollQueued = false;
 
   const navLinks = $$(".nav-link");
@@ -85,6 +89,45 @@
     });
   };
 
+  const mockOffset = (rect, viewport) => {
+    const center = rect.top + rect.height / 2;
+    return Math.min(1, Math.max(-1, (center - viewport / 2) / (viewport / 2)));
+  };
+
+  const updateScrollMotion = (y) => {
+    if (reduceMotion) return;
+
+    const viewport = window.innerHeight;
+
+    // Read every rect before writing any custom property (no write→read recalc).
+    // Measure .visual / #contact rather than the transformed children so the
+    // parallax offset never feeds back into its own rect.
+    const heroRect = hero ? hero.getBoundingClientRect() : null;
+    const visualRects = visuals.map((visual) => visual.getBoundingClientRect());
+    const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
+
+    if (hero && heroRect) {
+      const heroVisible = heroRect.bottom > 0 && heroRect.top < viewport;
+      hero.classList.toggle("is-away", !heroVisible);
+      if (heroVisible) {
+        hero.style.setProperty("--shy", `${Math.max(-80, y * -0.12).toFixed(2)}px`);
+        hero.style.setProperty("--shx", "0px");
+      }
+    }
+
+    visuals.forEach((visual, index) => {
+      const rect = visualRects[index];
+      if (rect.bottom < 0 || rect.top > viewport) return;
+      const py = mockOffset(rect, viewport) * -16;
+      visual.style.setProperty("--py", `${py.toFixed(2)}px`);
+    });
+
+    if (contactMark && contactRect && contactRect.bottom > 0 && contactRect.top < viewport) {
+      const py = Math.min(50, Math.max(-50, mockOffset(contactRect, viewport) * -50));
+      contactMark.style.setProperty("--py", `${py.toFixed(2)}px`);
+    }
+  };
+
   const onScroll = () => {
     const y = window.scrollY;
 
@@ -98,6 +141,7 @@
 
     updateActiveLink();
     updateTimeline();
+    updateScrollMotion(y);
     scrollQueued = false;
   };
 
@@ -197,15 +241,50 @@
   /* ------------------------------------------------------------------ */
 
   const reveals = $$(".reveal");
+  const countFormat = new Intl.NumberFormat("en-IN");
+
+  const countUp = (scope) => {
+    const el = $("[data-count]", scope);
+    if (!el || el.dataset.counted) return;
+    el.dataset.counted = "1";
+
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target)) return;
+
+    const render = (value) => {
+      el.textContent = `₹${countFormat.format(value)}`;
+    };
+
+    if (reduceMotion) {
+      render(target);
+      return;
+    }
+
+    const duration = 1600;
+    const start = performance.now();
+
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      render(Math.round(target * eased));
+      if (t < 1) window.requestAnimationFrame(step);
+    };
+
+    window.requestAnimationFrame(step);
+  };
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach((el) => {
+      el.classList.add("is-visible");
+      countUp(el);
+    });
   } else {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
+          countUp(entry.target);
           revealObserver.unobserve(entry.target);
         });
       },
@@ -224,8 +303,6 @@
   });
 
   if (!reduceMotion) {
-    const hero = $("[data-hero]");
-
     if (hero) {
       let heroFrame;
 

@@ -32,6 +32,7 @@
   --pad: clamp(20px, 5vw, 56px);
   --radius: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -303,6 +304,7 @@ ol {
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: 7px;
@@ -312,6 +314,25 @@ ol {
   font-weight: 500;
   color: var(--muted);
   transition: color 0.2s, background 0.2s;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .nav-link span {
@@ -601,7 +622,11 @@ body.menu-open .mobile-menu-foot {
 
 .hero-glow,
 .hero-rings {
-  transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0);
+  transform: translate3d(
+    calc(var(--hx, 0px) + var(--shx, 0px)),
+    calc(var(--hy, 0px) + var(--shy, 0px)),
+    0
+  );
   will-change: transform;
 }
 
@@ -621,6 +646,44 @@ body.menu-open .mobile-menu-foot {
   background: radial-gradient(circle, rgba(201, 242, 107, 0.1), transparent 64%);
   filter: blur(16px);
   pointer-events: none;
+}
+
+/* Ambient aurora */
+
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-aurora span {
+  position: absolute;
+  width: min(60vw, 900px);
+  height: min(60vw, 900px);
+  border-radius: 50%;
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.hero-aurora .a1 {
+  top: -22%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(201, 242, 107, 0.13), transparent 64%);
+  animation: aurora-a 32s ease-in-out infinite alternate;
+}
+
+.hero-aurora .a2 {
+  bottom: -34%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(169, 199, 186, 0.1), transparent 66%);
+  animation: aurora-b 38s ease-in-out infinite alternate;
+}
+
+.hero.is-away .hero-aurora span,
+.hero.is-away .hero-rings span:nth-child(3) {
+  animation-play-state: paused;
 }
 
 .hero-rings {
@@ -648,6 +711,7 @@ body.menu-open .mobile-menu-foot {
   inset: 220px;
   border-style: dashed;
   border-color: rgba(201, 242, 107, 0.09);
+  animation: ring-spin 160s linear infinite;
 }
 
 .hero-top {
@@ -700,8 +764,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 8.6vw, 4.7rem);
-  line-height: 0.99;
+  font-size: clamp(2.15rem, 9.2vw, 5.4rem);
+  line-height: 0.97;
   letter-spacing: -0.052em;
   max-width: 1120px;
   margin-bottom: 46px;
@@ -917,6 +981,45 @@ h1 em {
   color: var(--accent);
 }
 
+/* Boot sequence: lines stagger in, last line flashes once */
+
+html.js .code-body pre {
+  white-space: normal;
+}
+
+html.js .code-body .cl {
+  display: block;
+  white-space: pre-wrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  transition-delay: calc(0.18s + var(--i) * 0.055s);
+}
+
+html.js .hero-card.is-visible .code-body .cl {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .hero-card.is-visible .cl:last-of-type {
+  position: relative;
+  isolation: isolate;
+}
+
+html.js .hero-card.is-visible .cl:last-of-type::after {
+  content: "";
+  position: absolute;
+  inset: -1px -6px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 3px;
+  background: rgba(201, 242, 107, 0.08);
+  opacity: 0;
+  animation: line-flash 2.2s var(--ease-out, ease) 0.95s 1 both;
+}
+
 .caret {
   display: inline-block;
   width: 6px;
@@ -1008,22 +1111,31 @@ h1 em {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 15px 14px;
+  gap: 34px;
+  padding: 20px 14px;
 }
 
 .marquee-group span {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text);
+  opacity: 0.82;
   white-space: nowrap;
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .marquee-group span:nth-of-type(odd) {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(238, 241, 234, 0.7);
+  }
 }
 
 .marquee-group b {
   color: var(--accent);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 400;
 }
 
@@ -1063,7 +1175,7 @@ html.js .contact-head.is-visible h2 {
 }
 
 h2 {
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-size: clamp(2.1rem, 4.9vw, 3.8rem);
   line-height: 1.04;
   letter-spacing: -0.045em;
 }
@@ -1126,6 +1238,44 @@ h2 em {
 
 .project-copy {
   max-width: 470px;
+}
+
+/* Project copy choreography */
+
+html.js .project.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .project.reveal .project-copy > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+html.js .project.reveal.is-visible .project-copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .project.reveal.is-visible .project-copy > *:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+html.js .project.reveal.is-visible .project-copy > *:nth-child(3) {
+  transition-delay: 0.12s;
+}
+
+html.js .project.reveal.is-visible .project-copy > *:nth-child(4) {
+  transition-delay: 0.18s;
+}
+
+html.js .project.reveal.is-visible .project-copy > *:nth-child(5) {
+  transition-delay: 0.24s;
+}
+
+html.js .project.reveal.is-visible .project-copy > *:nth-child(6) {
+  transition-delay: 0.3s;
 }
 
 .project-index {
@@ -1335,8 +1485,8 @@ html.js .project.is-visible .visual {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(calc(var(--ty, 0px) + var(--py, 0px)));
+  transition: transform 0.18s linear, box-shadow 0.5s var(--ease);
 }
 
 .project:hover .mock {
@@ -1498,6 +1648,16 @@ html.js .project.is-visible .dhan-spark-fill {
   height: 100%;
   border-radius: 99px;
   background: #b5761f;
+}
+
+html.js .dhan-bar i {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-out) 0.45s;
+}
+
+html.js .project.is-visible .dhan-bar i {
+  transform: scaleX(1);
 }
 
 .dhan-card small {
@@ -2447,6 +2607,7 @@ html.js .term-row:nth-child(6) .term-bar i {
   -webkit-text-stroke: 1px rgba(10, 12, 9, 0.1);
   pointer-events: none;
   user-select: none;
+  transform: translate3d(0, var(--py, 0px), 0);
 }
 
 .contact .wrap {
@@ -2753,6 +2914,25 @@ html.js .reveal.is-visible {
 @keyframes dot-pulse {
   0%, 100% { box-shadow: 0 0 0 4px rgba(201, 242, 107, 0.12); }
   50% { box-shadow: 0 0 0 7px rgba(201, 242, 107, 0.04); }
+}
+
+@keyframes aurora-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6%, 5%, 0) scale(1.12); }
+}
+
+@keyframes aurora-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(7%, -5%, 0) scale(0.95); }
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes line-flash {
+  0%, 100% { opacity: 0; }
+  35% { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -3117,6 +3297,35 @@ html.js .reveal.is-visible {
     transform: none;
   }
 
+  html.js .project.reveal .project-copy > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js .code-body .cl {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js .hero-card.is-visible .cl:last-of-type::after,
+  .hero-aurora .a1,
+  .hero-aurora .a2,
+  .hero-rings span:nth-child(3) {
+    animation: none;
+  }
+
+  .hero-aurora span {
+    transform: none;
+    will-change: auto;
+  }
+
+  html.js .dhan-bar i {
+    transform: none;
+    transition: none;
+  }
+
   html.js .dhan-spark-line {
     stroke-dashoffset: 0;
   }
@@ -3135,7 +3344,8 @@ html.js .reveal.is-visible {
   }
 
   .hero-glow,
-  .hero-rings {
+  .hero-rings,
+  .contact-mark {
     transform: none;
   }
 

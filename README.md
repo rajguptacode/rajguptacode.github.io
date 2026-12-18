@@ -19,6 +19,8 @@ python3 -m http.server 4173
 - Scroll reveals, masked headings and a timeline scroll-fill
 - Pointer spotlight, parallax, card tilt and magnetic buttons on fine pointers
 - Small in-mock animations: sparkline draw, waveform, metric bars and scanline
+- Hero aurora drift and slow dashed ring, a staggered YAML code-card boot sequence with a final-line flash, and staggered project copy
+- Scroll parallax on hero decor, project mockups and the contact monogram, plus a Dhan balance count-up and bar fill
 - Everything respects `prefers-reduced-motion`; no motion is required to read the site
 
 ## Structure
